@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dommy AI</title>
+    <style>
+        body { font-family: 'Courier New', monospace; background-color: #0d1117; color: #58a6ff; text-align: center; padding: 50px; }
+        .box { background-color: #161b22; border: 2px solid #30363d; padding: 30px; border-radius: 10px; display: inline-block; max-width: 500px; }
+        input { width: 80%; padding: 10px; background-color: #0d1117; border: 1px solid #30363d; color: white; border-radius: 5px; margin-bottom: 15px; }
+        button { background-color: #238636; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #2ea043; }
+        #risposta { margin-top: 20px; font-size: 18px; color: #7ee787; font-weight: bold; }
+        .info { color: #8b949e; font-size: 12px; margin-top: 10px; }
+    </style>
+    <script>
+        function chiediAllIA() {
+            let domanda = document.getElementById("domandaUtente").value;
+            let domandaMinuscola = domanda.toLowerCase().trim();
+            let rispostaBox = document.getElementById("risposta");
+            
+            if (domandaMinuscola === "") {
+                rispostaBox.innerText = "🤖 Dommy AI: Non hai scritto nulla!";
+                return;
+            }
+
+            // Calcolo Matematico
+            let contieneNumeri = /[0-9]/.test(domandaMinuscola);
+            let contieneSimboli = /[\+\-\*\/]/.test(domandaMinuscola);
+
+            if (contieneNumeri && contieneSimboli) {
+                try {
+                    let operazione = domandaMinuscola.replace(/[^0-9\+\-\*\/\(\)\.]/g, '');
+                    let risultato = eval(operazione);
+                    if (risultato !== undefined && !isNaN(risultato)) {
+                        rispostaBox.innerText = "🤖 Dommy AI: Il risultato è " + risultato;
+                        return;
+                    }
+                } catch (errore) {
+                    rispostaBox.innerText = "🤖 Dommy AI: Questo calcolo ha qualche errore di sintassi!";
+                    return;
+                }
+            }
+
+            // Risposte fisse
+            if (domandaMinuscola.includes("ciao")) {
+                rispostaBox.innerText = "🤖 Dommy AI: Ciao umano! Sono pronto a calcolare.";
+            } else if (domandaMinuscola.includes("chi sei") || domandaMinuscola.includes("nome")) {
+                rispostaBox.innerText = "🤖 Dommy AI: Sono Dommy AI, la tua intelligenza artificiale matematica!";
+            } else {
+                rispostaBox.innerText = "🤖 Dommy AI: Non posso calcolare questa frase e non ho una risposta pronta!";
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="box">
+        <h1>🖥️ DOMMY AI 🖥️</h1>
+        <p>Inserisci un'espressione matematica o salutami:</p>
+        
+        <input type="text" id="domandaUtente" placeholder="Scrivi qui...">
+        <br>
+        <button onclick="chiediAllIA()">Invia comando</button>
+        
+        <div id="risposta">🤖 Dommy AI: In attesa di comandi...</div>
+        <p class="info">Usa * per moltiplicare e / per dividere!</p>
+    </div>
+
+</body>
+</html>
